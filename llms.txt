@@ -8,6 +8,7 @@
 - Order: from the website's order form (name, phone, address) — orders are saved to the shop's backend
 - Contact: WhatsApp 01805503368 (wa.me/8801805503368); Facebook: https://www.facebook.com/share/1CRXjTh6ki/
 - Delivery charge: free
+- Customers can leave a star rating (1-5) and an optional written review on any product; reviews are shown on the product page with the average rating.
 
 ## Attars (19)
 All attars have the same prices by size:

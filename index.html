@@ -428,6 +428,26 @@ footer .en{letter-spacing:.22em;font-size:12.5px;color:var(--muted)}
 @media(max-width:520px){.form-grid{grid-template-columns:1fr}}
 .admin-empty{text-align:center;color:var(--muted);padding:22px 10px;font-size:14.5px}
 
+/* Customer reviews (ডিটেইল ভিউ) — স্টার পিকার, গড় রেটিং, রিভিউ তালিকা */
+.reviews{margin-top:24px;border-top:1px dotted var(--dot);padding-top:20px;text-align:left}
+.reviews h3{margin:0 0 10px;font-size:18px;color:var(--ink)}
+.rev-avg{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+.rev-avg .rev-stars{font-size:17px}
+.rev-stars{color:var(--ink);letter-spacing:2px;line-height:1.3;white-space:nowrap}
+.rev-stars .off{color:#D9D9D9}
+.rev-avg-text{font-size:14px;font-weight:600;color:var(--ink)}
+.rev-note{color:var(--muted);font-size:13.5px;margin:0 0 4px}
+.rev-item{padding:11px 0;border-top:1px solid var(--line-soft)}
+.rev-item .rev-stars{font-size:14.5px}
+.rev-item p{margin:4px 0 0;font-size:14.5px;color:var(--text);line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.rev-date{color:var(--muted);font-size:12.5px;margin-top:3px}
+.star-picker{display:flex;gap:2px}
+.star-pick-btn{background:none;border:0;padding:2px 3px;font-size:31px;line-height:1;cursor:pointer;color:#D9D9D9;font-family:inherit;transition:transform .15s ease,color .15s ease}
+.star-pick-btn.is-on{color:var(--ink)}
+.star-pick-btn:active{transform:scale(.88)}
+.star-pick-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:6px}
+@media(prefers-reduced-motion:reduce){.star-pick-btn{transition:none}}
+
 /* Button press animation */
 .btn,.basket-btn,.menu-btn,.icon-btn,.size-btn,.qty-btn,.search-item,.menu-link,.back-link,.b-remove{transition:transform .17s ease,filter .17s ease,background-color .17s ease,border-color .17s ease,color .17s ease}
 .btn:active,.basket-btn:active,.menu-btn:active,.icon-btn:active,.size-btn:active,.qty-btn:active,.search-item:active,.menu-link:active,.back-link:active{transform:scale(.97);filter:brightness(.93)}
@@ -735,6 +755,27 @@ footer .en{letter-spacing:.22em;font-size:12.5px;color:var(--muted)}
         <button type="button" class="btn btn-basket" id="detailAdd">ঝুড়িতে রাখুন</button>
         <a class="btn btn-wa" id="detailOrder" href="#" target="_blank" rel="noopener">অর্ডার করুন</a>
       </div>
+
+      <!-- কাস্টমার রিভিউ — স্টার (১–৫) + ঐচ্ছিক লেখা; নামের ঘর নেই।
+           রিভিউ Supabase-এর reviews টেবিলে জমা হয় (product_slug, stars, review_text),
+           আর আগের রিভিউগুলো গড় স্টারসহ নিচে দেখা যায়। -->
+      <div class="reviews" id="reviewsSection">
+        <h3>কাস্টমার রিভিউ</h3>
+        <div class="rev-avg" id="revAvg"></div>
+        <div id="revList"></div>
+        <form id="revForm" novalidate>
+          <div class="field" style="margin-top:16px">
+            <label id="revStarsLabel">তোমার রেটিং দাও</label>
+            <div class="star-picker" id="revStars" role="radiogroup" aria-labelledby="revStarsLabel"></div>
+          </div>
+          <div class="field">
+            <label for="revText">রিভিউ (ঐচ্ছিক)</label>
+            <textarea id="revText" placeholder="পণ্যটা কেমন লাগলো — চাইলে লিখে জানাও" style="min-height:64px"></textarea>
+          </div>
+          <p class="form-msg" id="revMsg" role="alert"></p>
+          <button type="submit" class="btn btn-wa btn-block" id="revSubmit">রিভিউ পাঠাও</button>
+        </form>
+      </div>
     </div>
   </div>
 </div>
@@ -801,6 +842,10 @@ footer .en{letter-spacing:.22em;font-size:12.5px;color:var(--muted)}
           <div class="field">
             <label for="coAddress">ঠিকানা (ডেলিভারির জন্য)</label>
             <textarea id="coAddress" autocomplete="street-address" placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা"></textarea>
+          </div>
+          <div class="field">
+            <label for="coNote">নোট (ঐচ্ছিক)</label>
+            <textarea id="coNote" placeholder="কিছু বলার থাকলে এখানে লিখতে পারো" style="min-height:56px"></textarea>
           </div>
           <p class="form-msg" id="coMsg" role="alert"></p>
           <button type="submit" class="btn btn-wa btn-block" id="coSubmit">অর্ডার পাঠাও</button>
@@ -2005,6 +2050,8 @@ window.NS_SB = {
     fillPriceBox(document.getElementById('detailPrice'), p, detailState.size);
     detailOrder.href = waLink(singleMsg(p, detailState.size));
     updateProdNav();
+    resetReviewForm();
+    loadReviews(p);
     detailOverlay.classList.add('open');
     detailOverlay.scrollTop = 0;
     document.body.classList.add('locked');
@@ -2028,6 +2075,197 @@ window.NS_SB = {
     showToast(detailState.product.bn + sizeSuffix(detailState.size) + ' ঝুড়িতে রাখা হয়েছে');
   });
   detailOverlay.addEventListener('click', function (e) { if (e.target === detailOverlay) closeDetail(); });
+
+  /* ---------- কাস্টমার রিভিউ (ডিটেইল ভিউ) ----------
+     স্টার (১–৫) আবশ্যক, রিভিউর লেখা ঐচ্ছিক, নামের ঘর নেই।
+     জমা হয় Supabase-এর reviews টেবিলে (product_slug, stars,
+     review_text) — product_slug হিসেবে products টেবিলের আসল
+     slug-টাই যায় (সাইটের id থেকে SB_SLUG_ALIAS উল্টো দিকে
+     মিলিয়ে বের করা হয়)। আগের রিভিউগুলো গড় স্টারসহ দেখায়।
+     reviews টেবিল তৈরি না থাকলে বা লোড ব্যর্থ হলে পেজের বাকি
+     সব আগের মতোই চলে — শুধু রিভিউ অংশে জানিয়ে দেওয়া হয়। */
+  function dbSlugFor(siteId) {
+    for (var k in SB_SLUG_ALIAS) if (SB_SLUG_ALIAS[k] === siteId) return k;
+    return siteId;
+  }
+  var revAvg = document.getElementById('revAvg');
+  var revList = document.getElementById('revList');
+  var revMsg = document.getElementById('revMsg');
+  var revText = document.getElementById('revText');
+  var revStarsBox = document.getElementById('revStars');
+  var revSelected = 0;
+  var revStarBtns = [];
+  (function buildStarPicker() {
+    for (var i = 1; i <= 5; i++) {
+      (function (val) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'star-pick-btn';
+        b.textContent = '★';
+        b.setAttribute('role', 'radio');
+        b.setAttribute('aria-checked', 'false');
+        b.setAttribute('aria-label', toBn(val) + ' স্টার');
+        b.addEventListener('click', function () { setRevStars(val); });
+        revStarsBox.appendChild(b);
+        revStarBtns.push(b);
+      })(i);
+    }
+  })();
+  function setRevStars(val) {
+    revSelected = val;
+    revStarBtns.forEach(function (b, i) {
+      var on = i < val;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-checked', i === val - 1 ? 'true' : 'false');
+    });
+  }
+  function starsHtml(filled) {
+    var s = '';
+    for (var i = 1; i <= 5; i++) s += i <= filled ? '★' : '<span class="off">★</span>';
+    return s;
+  }
+  function revDateText(iso) {
+    if (!iso) return '';
+    try {
+      return new Date(iso).toLocaleDateString('bn-BD', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'long', year: 'numeric' });
+    } catch (e) { return ''; }
+  }
+  function renderReviews(rows) {
+    revAvg.innerHTML = '';
+    revList.innerHTML = '';
+    if (!rows.length) {
+      var none = document.createElement('p');
+      none.className = 'rev-note';
+      none.textContent = 'এখনো কোনো রিভিউ নেই — প্রথম রিভিউটা তুমিই দাও!';
+      revAvg.appendChild(none);
+      return;
+    }
+    var sum = 0;
+    rows.forEach(function (r) { sum += (+r.stars || 0); });
+    var avg = sum / rows.length;
+    var starSpan = document.createElement('span');
+    starSpan.className = 'rev-stars';
+    starSpan.innerHTML = starsHtml(Math.round(avg));
+    var txt = document.createElement('span');
+    txt.className = 'rev-avg-text';
+    txt.textContent = 'গড় ' + toBn(avg.toFixed(1)) + ' · মোট ' + toBn(rows.length) + 'টি রিভিউ';
+    revAvg.appendChild(starSpan);
+    revAvg.appendChild(txt);
+    rows.forEach(function (r) {
+      var item = document.createElement('div');
+      item.className = 'rev-item';
+      var st = document.createElement('div');
+      st.className = 'rev-stars';
+      st.innerHTML = starsHtml(Math.max(0, Math.min(5, +r.stars || 0)));
+      item.appendChild(st);
+      if (r.review_text) {
+        var tp = document.createElement('p');
+        tp.textContent = r.review_text;
+        item.appendChild(tp);
+      }
+      var dt = revDateText(r.created_at);
+      if (dt) {
+        var dm = document.createElement('div');
+        dm.className = 'rev-date';
+        dm.textContent = dt;
+        item.appendChild(dm);
+      }
+      revList.appendChild(item);
+    });
+  }
+  function loadReviews(p) {
+    if (!p) return;
+    revAvg.innerHTML = '';
+    revList.innerHTML = '';
+    var loading = document.createElement('p');
+    loading.className = 'rev-note';
+    loading.textContent = 'রিভিউ লোড হচ্ছে…';
+    revList.appendChild(loading);
+    if (!SB.enabled) {
+      revList.innerHTML = '';
+      var off = document.createElement('p');
+      off.className = 'rev-note';
+      off.textContent = 'রিভিউ সিস্টেমটা এখনো চালু হয়নি।';
+      revList.appendChild(off);
+      return;
+    }
+    var slug = dbSlugFor(p.id);
+    fetch(SB.url + '/rest/v1/reviews?select=stars,review_text,created_at&product_slug=eq.' + encodeURIComponent(slug) + '&order=created_at.desc', { headers: sbAnonHeaders() })
+      .then(function (r) { if (!r.ok) throw new Error('reviews failed'); return r.json(); })
+      .then(function (rows) {
+        /* মাঝে অন্য পণ্যে চলে গেলে আগের পণ্যের রিভিউ বসবে না */
+        if (detailState.product && detailState.product.id === p.id) renderReviews(rows || []);
+      })
+      .catch(function () {
+        if (!detailState.product || detailState.product.id !== p.id) return;
+        revList.innerHTML = '';
+        var fail = document.createElement('p');
+        fail.className = 'rev-note';
+        fail.textContent = 'রিভিউগুলো এখন দেখানো যাচ্ছে না — একটু পরে আবার চেষ্টা করো।';
+        revList.appendChild(fail);
+      });
+  }
+  function resetReviewForm() {
+    setRevStars(0);
+    revText.value = '';
+    revMsg.className = 'form-msg';
+    revMsg.textContent = '';
+    var btn = document.getElementById('revSubmit');
+    btn.disabled = false;
+    btn.textContent = 'রিভিউ পাঠাও';
+  }
+  function revError(html) {
+    revMsg.className = 'form-msg show err';
+    revMsg.innerHTML = html;
+  }
+  document.getElementById('revForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = detailState.product;
+    if (!p) return;
+    if (!revSelected) { revError('আগে স্টার দিয়ে রেটিং দাও (১–৫)।'); return; }
+    if (!SB.enabled) { revError('দুঃখিত — রিভিউ সিস্টেমটা এখনো চালু হয়নি।'); return; }
+    var btn = document.getElementById('revSubmit');
+    btn.disabled = true;
+    btn.textContent = 'পাঠানো হচ্ছে…';
+    revMsg.className = 'form-msg';
+    revMsg.textContent = '';
+    var text = revText.value.trim();
+    /* অর্ডারের মতোই return=minimal — জমা হওয়া সারি ফেরত পড়ার দরকার নেই */
+    fetch(SB.url + '/rest/v1/reviews', {
+      method: 'POST',
+      headers: Object.assign(sbAnonHeaders(), { 'Prefer': 'return=minimal' }),
+      body: JSON.stringify({
+        product_slug: dbSlugFor(p.id),
+        stars: revSelected,
+        review_text: text || null
+      })
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.text().then(function (t) {
+          var detail = t || '';
+          try { var j = JSON.parse(t); detail = j.message || j.hint || detail; } catch (e2) { /* উত্তর JSON না হলে যেমন আছে তেমনই */ }
+          throw new Error('HTTP ' + r.status + (detail ? ' — ' + detail : ''));
+        });
+      }
+      return null;
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = 'রিভিউ পাঠাও';
+      revMsg.className = 'form-msg show ok';
+      revMsg.textContent = 'ধন্যবাদ! তোমার রিভিউটা যোগ হয়েছে।';
+      setRevStars(0);
+      revText.value = '';
+      loadReviews(p);
+      showToast('রিভিউ পাঠানো হয়েছে — ধন্যবাদ!');
+    }).catch(function (err) {
+      btn.disabled = false;
+      btn.textContent = 'রিভিউ পাঠাও';
+      if (window.console && console.error) console.error('রিভিউ জমা ব্যর্থ:', err);
+      var detail = err && err.message ? String(err.message).replace(/[<>&"]/g, '') : 'নেটওয়ার্ক ত্রুটি';
+      revError('দুঃখিত — রিভিউটা পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।' +
+        '<br><span style="font-size:.82em;opacity:.8">কারিগরি তথ্য: ' + detail + '</span>');
+    });
+  });
 
   /* ---------- Basket view ---------- */
   var basketOverlay = document.getElementById('basketOverlay');
@@ -2541,6 +2779,8 @@ window.NS_SB = {
     var name = document.getElementById('coName').value.trim();
     var phoneRaw = document.getElementById('coPhone').value.trim();
     var address = document.getElementById('coAddress').value.trim();
+    var noteEl = document.getElementById('coNote');
+    var note = noteEl ? noteEl.value.trim() : '';
     var digits = phoneRaw.replace(/[^0-9]/g, '');
     if (digits.indexOf('880') === 0) digits = '0' + digits.slice(3);
     function coError(html) {
@@ -2550,7 +2790,7 @@ window.NS_SB = {
     if (!name) { coError('আপনার নামটা লিখুন।'); return; }
     if (!/^01[0-9]{9}$/.test(digits)) { coError('সঠিক ফোন নম্বর দিন — 01 দিয়ে শুরু ১১ ডিজিটের নম্বর।'); return; }
     if (!address) { coError('ডেলিভারির ঠিকানাটা লিখুন।'); return; }
-    var waFallback = ' তবু অর্ডার করতে চাইলে <a href="' + waLink(coState.waText + '\nনাম: ' + name + '\nফোন: ' + digits + '\nঠিকানা: ' + address) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">WhatsApp-এ অর্ডার করুন</a>।';
+    var waFallback = ' তবু অর্ডার করতে চাইলে <a href="' + waLink(coState.waText + '\nনাম: ' + name + '\nফোন: ' + digits + '\nঠিকানা: ' + address + (note ? '\nনোট: ' + note : '')) + '" target="_blank" rel="noopener" style="text-decoration:underline;font-weight:700">WhatsApp-এ অর্ডার করুন</a>।';
     if (!SB.enabled) {
       coError('দুঃখিত — অনলাইন অর্ডার সিস্টেমটা এখনো চালু হয়নি।' + waFallback);
       return;
@@ -2560,19 +2800,38 @@ window.NS_SB = {
     submitBtn.textContent = 'পাঠানো হচ্ছে…';
     coMsg.className = 'form-msg';
     coMsg.textContent = '';
+    /* Prefer: return=minimal জরুরি। return=representation দিলে
+       PostgREST জমা হওয়া সারিটা ফেরত পড়তে যায়; তখন orders-এর
+       SELECT পলিসি admins টেবিল ছোঁয়, যেখানে anon রোলের পড়ার
+       অনুমতি নেই — ফলে সার্ভার 401 "permission denied for table
+       admins" ফেরত দেয় আর অর্ডার আটকে যায়। (একই POST-এ
+       representation না থাকলে 201 আসে — সারিটা ফেরত পড়ার
+       দরকারও নেই, সফল হলেই যথেষ্ট।) */
+    var orderPayload = {
+      customer_name: name,
+      phone: digits,
+      address: address,
+      items: coState.items,
+      total: coState.total
+    };
+    /* নোট ঐচ্ছিক — কিছু লেখা থাকলেই শুধু note হিসেবে পাঠানো হয়,
+       খালি থাকলে অর্ডার আগের মতোই যায় */
+    if (note) orderPayload.note = note;
     fetch(SB.url + '/rest/v1/orders', {
       method: 'POST',
-      headers: Object.assign(sbAnonHeaders(), { 'Prefer': 'return=representation' }),
-      body: JSON.stringify({
-        customer_name: name,
-        phone: digits,
-        address: address,
-        items: coState.items,
-        total: coState.total
-      })
+      headers: Object.assign(sbAnonHeaders(), { 'Prefer': 'return=minimal' }),
+      body: JSON.stringify(orderPayload)
     }).then(function (r) {
-      if (!r.ok) throw new Error('order failed');
-      return r.json().catch(function () { return []; });
+      if (!r.ok) {
+        /* আসল error-টা হারিয়ে না ফেলে সার্ভারের উত্তরসহ ছুড়ে দাও —
+           catch-এ সেটা ব্যবহারকারীকে দেখানো হবে */
+        return r.text().then(function (t) {
+          var detail = t || '';
+          try { var j = JSON.parse(t); detail = j.message || j.hint || detail; } catch (e) { /* উত্তর JSON না হলে যেমন আছে তেমনই */ }
+          throw new Error('HTTP ' + r.status + (detail ? ' — ' + detail : ''));
+        });
+      }
+      return null;
     }).then(function () {
       submitBtn.disabled = false;
       submitBtn.textContent = 'অর্ডার পাঠাও';
@@ -2593,10 +2852,15 @@ window.NS_SB = {
       }
       animateOverlayClose(orderOverlay);
       showToast('অর্ডার পৌঁছেছে — ধন্যবাদ!');
-    }).catch(function () {
+    }).catch(function (err) {
       submitBtn.disabled = false;
       submitBtn.textContent = 'অর্ডার পাঠাও';
-      coError('দুঃখিত — অর্ডারটা পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।' + waFallback);
+      /* আসল error-টা গিলে না ফেলে কনসোলে রাখো আর বার্তার নিচে
+         ছোট করে দেখাও — যাতে সমস্যাটা ঠিক কোথায় বোঝা যায় */
+      if (window.console && console.error) console.error('অর্ডার জমা ব্যর্থ:', err);
+      var detail = err && err.message ? String(err.message).replace(/[<>&"]/g, '') : 'নেটওয়ার্ক ত্রুটি';
+      coError('দুঃখিত — অর্ডারটা পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।' + waFallback +
+        '<br><span style="font-size:.82em;opacity:.8">কারিগরি তথ্য: ' + detail + '</span>');
     });
   });
 
@@ -3020,7 +3284,7 @@ window.NS_SB = {
         box.innerHTML =
           '<h4>' + esc(o.customer_name) + ' <span class="a-badge">' + esc(STATUS_BN[o.status] || o.status) + '</span></h4>' +
           '<div class="a-meta">অর্ডার নং: ' + esc(o.order_no || '') + ' · ' + esc(fmtTime(o.created_at)) + '<br>' +
-          'ফোন: ' + esc(o.phone) + '<br>ঠিকানা: ' + esc(o.address || '—') + '<br>' +
+          'ফোন: ' + esc(o.phone) + '<br>ঠিকানা: ' + esc(o.address || '—') + (o.note ? '<br>নোট: ' + esc(o.note) : '') + '<br>' +
           (itemsHtml || '—') + '<br><b style="color:var(--ink)">মোট: ' + money(o.total || 0) + '</b></div>' +
           '<div class="a-actions"><label style="font-size:13px;font-weight:600;align-self:center">অবস্থা:</label></div>';
         var sel = document.createElement('select');
