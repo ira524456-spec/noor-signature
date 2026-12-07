@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>পেজটি পাওয়া যায়নি — NOOR SIGNATURE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --ink: #0a0a0a;
+        --muted: #5c5c5c;
+        --line: #e3e3e3;
+        --btn-bg: #0a0a0a;
+        --btn-ink: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0a0a;
+          --ink: #f5f5f5;
+          --muted: #a8a8a8;
+          --line: #2b2b2b;
+          --btn-bg: #f5f5f5;
+          --btn-ink: #0a0a0a;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { height: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+      }
+
+      /* Thin top rule with the brand name, echoing the shop's monochrome header */
+      .topbar {
+        border-bottom: 1px solid var(--line);
+        padding: 18px 24px;
+        text-align: center;
+      }
+      .brand {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        margin: 0;
+        padding-left: 0.42em; /* optically recenter tracked text */
+      }
+      .brand-sub {
+        margin: 4px 0 0;
+        font-size: 12.5px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+      }
+
+      main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 48px 24px 64px;
+      }
+
+      .code {
+        font-size: clamp(120px, 34vw, 260px);
+        line-height: 0.95;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        margin: 0;
+      }
+      .rule {
+        width: 56px;
+        height: 1px;
+        background: var(--ink);
+        margin: 28px 0 24px;
+      }
+      h1 {
+        font-size: clamp(24px, 5.4vw, 34px);
+        font-weight: 600;
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+      .explain {
+        margin: 0 auto 36px;
+        max-width: 420px;
+        font-size: 16.5px;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+
+      .home-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 14px 36px;
+        background: var(--btn-bg);
+        color: var(--btn-ink);
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid var(--btn-bg);
+        transition: background 0.18s ease, color 0.18s ease;
+      }
+      .home-btn:hover, .home-btn:focus-visible {
+        background: transparent;
+        color: var(--ink);
+      }
+      .home-btn:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 16px 24px;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      footer p { margin: 0; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <p class="brand">Noor Signature</p>
+      <p class="brand-sub">প্রিমিয়াম আতর ও তসবিহ</p>
+    </header>
+
+    <main>
+      <p class="code" aria-hidden="true">৪০৪</p>
+      <div class="rule" aria-hidden="true"></div>
+      <h1>দুঃখিত, পেজটি পাওয়া যায়নি</h1>
+      <p class="explain">
+        আপনি যে লিংকে এসেছেন, সেটি হয়তো ভুল অথবা পেজটি আর নেই।
+        নিচের বোতামে চাপ দিলে সঠিক ওয়েবসাইটে ফিরে যেতে পারবেন।
+      </p>
+      <a class="home-btn" href="https://noor-signature.vercel.app/">হোমপেজে ফিরে যান</a>
+    </main>
+
+    <footer>
+      <p>NOOR SIGNATURE — অর্ডার করতে ইনবক্স করুন অথবা WhatsApp করুন</p>
+    </footer>
+  </body>
+</html>
