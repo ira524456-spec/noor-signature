@@ -403,6 +403,12 @@ footer .en{letter-spacing:.22em;font-size:12.5px;color:var(--muted)}
 .checkout-body{padding:18px}
 .admin-link{background:none;border:0;padding:4px 6px;color:var(--muted);font-size:12.5px;cursor:pointer;text-decoration:underline;font-family:inherit}
 .admin-link:hover{color:var(--ink)}
+/* ফুটারের 'আমার অর্ডার দেখুন' লিংক — সব পেজের নিচে থাকে */
+.footer-link{background:none;border:0;padding:6px 8px;color:var(--ink);font-size:14.5px;font-weight:700;cursor:pointer;text-decoration:underline;font-family:inherit}
+.footer-link:hover{color:#000}
+/* লুকানো অ্যাডমিন গেট — লোগোতে তিনবার ট্যাপ করলে খোলা ছোট কোড বক্স */
+.gate-panel{max-width:320px;padding:22px 20px 20px}
+.gate-panel .field{margin-bottom:12px}
 .admin-panel{max-width:760px}
 .admin-body{padding:18px}
 .admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
@@ -747,7 +753,7 @@ footer .en{letter-spacing:.22em;font-size:12.5px;color:var(--muted)}
     <p>প্রিমিয়াম আতর — অর্ডার করতে ইনবক্স করুন অথবা WhatsApp করুন।</p>
     <p>এই সাইটের রুটে একটি llms.txt ফাইল আছে, যাতে ChatGPT, Gemini ও Claude-এর মতো AI টুল সাইটের তথ্য সহজে বুঝতে পারে — তবে llms.txt একটি প্রস্তাবিত ফরম্যাট, এখনো কোনো সর্বজনীন স্ট্যান্ডার্ড নয়।</p>
     <p>© NOOR SIGNATURE by Raihan — সর্বস্বত্ব সংরক্ষিত।</p>
-    <p><button type="button" class="admin-link" id="adminOpen">অ্যাডমিন লগইন</button></p>
+    <p><button type="button" class="footer-link" id="footerMyOrders">আমার অর্ডার দেখুন</button></p>
   </div>
 </footer>
 
@@ -902,6 +908,21 @@ footer .en{letter-spacing:.22em;font-size:12.5px;color:var(--muted)}
       <button type="button" class="icon-btn" id="moClose" aria-label="বন্ধ করো">✕</button>
     </div>
     <div class="myorders-body" id="myOrdersBody"></div>
+  </div>
+</div>
+
+<!-- লুকানো অ্যাডমিন গেট — হেডারের NOOR SIGNATURE লোগোতে তিনবার ট্যাপ
+     করলে এই ছোট বক্স খোলে; সঠিক কোড দিলে অ্যাডমিন লগইন ফরম আসে,
+     ভুল কোড দিলে কিছু না জানিয়ে বক্সটা বন্ধ হয়ে যায় -->
+<div class="overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-label="কোড">
+  <div class="panel gate-panel">
+    <form id="gateForm" novalidate>
+      <div class="field">
+        <label for="gateCode">কোড</label>
+        <input type="text" id="gateCode" autocomplete="off" autocapitalize="characters" placeholder="কোড লিখুন">
+      </div>
+      <button type="submit" class="btn btn-wa btn-block">ঠিক আছে</button>
+    </form>
   </div>
 </div>
 
@@ -3091,7 +3112,7 @@ window.NS_SB = {
       empty.className = 'basket-empty';
       empty.innerHTML = '';
       var ep = document.createElement('p');
-      ep.textContent = 'এই ফোন/ব্রাউজার থেকে এখনো কোনো অর্ডার করা হয়নি। অর্ডার করলেই এখানে অটোমেটিক দেখা যাবে।';
+      ep.textContent = 'এই ফোন থেকে এখনো কোনো অর্ডার দেওয়া হয়নি';
       empty.appendChild(ep);
       myOrdersBody.appendChild(empty);
       return;
@@ -3165,6 +3186,7 @@ window.NS_SB = {
     });
   }
   document.getElementById('menuMyOrders').addEventListener('click', openMyOrders);
+  document.getElementById('footerMyOrders').addEventListener('click', openMyOrders);
   document.getElementById('moClose').addEventListener('click', closeMyOrders);
   myOrdersOverlay.addEventListener('click', function (e) { if (e.target === myOrdersOverlay) closeMyOrders(); });
   document.getElementById('coMyOrders').addEventListener('click', function () {
@@ -3348,11 +3370,56 @@ window.NS_SB = {
   var loginView = document.getElementById('adminLoginView');
   var dashView = document.getElementById('adminDashView');
   var loginMsg = document.getElementById('adLoginMsg');
-  document.getElementById('adminOpen').addEventListener('click', function () {
+  function openAdmin() {
     overlay.classList.add('open');
     overlay.scrollTop = 0;
     document.body.classList.add('locked');
+  }
+
+  /* ---------- লুকানো গেট: হেডারের লোগোতে তিনবার ট্যাপ → কোড বক্স ----------
+     ফুটারের দৃশ্যমান 'অ্যাডমিন লগইন' লিংক সরিয়ে দেওয়া হয়েছে।
+     লোগোতে ৯০০ মিলিসেকেন্ডের মধ্যে তিনবার ট্যাপ করলে ছোট কোড বক্স
+     খোলে; সঠিক কোড (FARM) দিলে লগইন ফরম আসে, ভুল দিলে কিছু না
+     জানিয়ে বক্সটা বন্ধ হয়ে যায়। আসল নিরাপত্তা আগের মতোই
+     ইমেইল + পাসওয়ার্ড (Supabase Auth) — কোডটা শুধু লুকানো দরজা। */
+  var gateOverlay = document.getElementById('gateOverlay');
+  var gateForm = document.getElementById('gateForm');
+  var gateCode = document.getElementById('gateCode');
+  function openGate() {
+    gateCode.value = '';
+    gateOverlay.classList.add('open');
+    gateOverlay.scrollTop = 0;
+    document.body.classList.add('locked');
+    setTimeout(function () { try { gateCode.focus(); } catch (e) { /* ignore */ } }, 60);
+  }
+  function closeGate() {
+    gateOverlay.classList.remove('open');
+    if (!document.querySelector('.overlay.open')) document.body.classList.remove('locked');
+  }
+  gateForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = gateCode.value.trim().toUpperCase() === 'FARM';
+    closeGate();
+    if (ok) openAdmin();
   });
+  gateOverlay.addEventListener('click', function (e) { if (e.target === gateOverlay) closeGate(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && gateOverlay.classList.contains('open')) closeGate();
+  });
+  var logoTaps = 0, logoTapTimer = null;
+  var brandLogo = document.querySelector('header .brand');
+  if (brandLogo) {
+    brandLogo.addEventListener('click', function (e) {
+      logoTaps++;
+      if (logoTapTimer) clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(function () { logoTaps = 0; }, 900);
+      if (logoTaps >= 3) {
+        logoTaps = 0;
+        e.preventDefault();
+        openGate();
+      }
+    });
+  }
   function closeAdmin() {
     overlay.classList.remove('open');
     if (!document.querySelector('.overlay.open')) document.body.classList.remove('locked');
