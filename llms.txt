@@ -1,47 +1,57 @@
-# NOOR SIGNATURE by Raihan
+# RAIHANOVA
 
-> Premium attars, digital counter tasbih and prayer caps from Bangladesh. Free delivery. Order from the website's order form.
-
-## About
-- Brand: NOOR SIGNATURE by Raihan
-- Website: https://ira524456-spec.github.io/noor-signature/
-- Order: from the website's order form (name, phone, address) — orders are saved to the shop's backend
-- Contact: WhatsApp 01805503368 (wa.me/8801805503368); Facebook: https://www.facebook.com/share/1CRXjTh6ki/
-- Delivery charge: free
-- Customers can leave a star rating (1-5) and an optional written review on any product; reviews are shown on the product page with the average rating.
-- Admins can mark any size or colour of a product out of stock ("স্টক শেষ") and add new sizes/colours; customers can view their own orders (items + status only) in "আমার অর্ডার" without any search.
+> RAIHANOVA is a premium attar (alcohol-free perfume oil) shop from Bangladesh. The collection has 19 roll-on attars, a digital counter tasbih and 3 prayer caps (tupi). All attars are alcohol-free (halal), long-lasting, and suited to daily use and prayer. Delivery is free anywhere in Bangladesh, with cash on delivery available. Orders are placed through WhatsApp or Facebook inbox — there is no online checkout on the site.
 
 ## Attars (19)
-All attars have the same prices by size:
-- 3 ml: 50 BDT (regular 70, 25% off)
-- 4 ml: 70 BDT (regular 90, 25% off)
-- 8 ml: 120 BDT (regular 150, 20% off)
 
-1. Altra Male
-2. Amer Al Oud
-3. Magnet
-4. Blue Berry
-5. KASTURI
-6. One Man
-7. Nivea
-8. Chocolate Musk
-9. Ehsas Al Arabia
-10. Hajre Aswad
-11. Vampire Blood
-12. Jasmine
-13. Al Fares
-14. Kashmiri Oudh
-15. Zatax
-16. Red Rose
-17. Oud Al Layl
-18. Zamzam
-19. Cool Water
+All 19 attars share the same prices by size: 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT (prices after discount).
+
+- Altra Male (আল্ট্রা মেল): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Amer Al Oud (আমের আল উদ): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Magnet (ম্যাগনেট): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Blue Berry (ব্লু বেরি): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- KASTURI (কস্তুরী): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- One Man (ওয়ান ম্যান): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Nivea (নিভিয়া): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Chocolate Musk (চকলেট মাস্ক): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Ehsas Al Arabia (এহসাস আল আরাবিয়া): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Hajre Aswad (হাজরে আসওয়াদ): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Vampire Blood (ভ্যাম্পায়ার ব্লাড): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Jasmine (জেসমিন): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Al Fares (আল ফারেস): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Kashmiri Oudh (কাশ্মীরি উদ): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Zafax (জাফাক্স): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Red Rose (রেড রোজ): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Oud Al Layl (উদ আল লায়ল): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Zamzam (জমজম): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
+- Cool Water (কুল ওয়াটার): 3 ml = 50 BDT, 4 ml = 70 BDT, 8 ml = 120 BDT.
 
 ## Digital Counter Tasbih
-- Price: 45 BDT each (regular 60, 25% off)
-- 2 or more: 40 BDT each
-- Colours: red, orange, blue, pink, light green, dark green, light blue
 
-## Prayer caps (Tupi)
-- Plain white cap, dotted design cap, diagonal design cap
-- Prices coming soon
+- Digital Counter Tasbih (ডিজিটাল কাউন্টার তসবিহ): A finger-worn digital tally counter for dhikr and counting, with a display, COUNT and RESET buttons. Available in 7 colours: red, orange, blue, pink, light green, dark green and light blue. Price: 45 BDT each; 40 BDT each when buying 2 or more.
+
+## Prayer Caps (Tupi)
+
+Three white prayer caps, one size each. Prices are not set yet — they will be added later, so no price is shown for the caps on the site yet. Orders can still be placed through WhatsApp.
+
+- সাদা সাধারণ টুপি (Plain White Tupi): plain white prayer cap. Category: টুপি. Price: to be added later.
+- জালি ডিজাইন টুপি (Jali Design Tupi): white prayer cap with a dotted, lacy (jali) pattern. Category: টুপি. Price: to be added later.
+- ডায়াগোনাল ডিজাইন টুপি (Diagonal Design Tupi): white prayer cap with a diagonal pattern. Category: টুপি. Price: to be added later.
+
+## How to Order
+
+1. Choose an attar from the collection on the site.
+2. Choose a size (3 ml, 4 ml or 8 ml) — or a colour for the tasbih.
+3. Add items to the basket, or tap the order button on any product.
+4. The order is sent through WhatsApp: 01805503368 (https://wa.me/8801805503368). Orders can also be placed by messaging the Facebook page inbox.
+
+## Site Sections
+
+- Collection: https://ira524456-spec.github.io/raihanova/#collection
+- About: https://ira524456-spec.github.io/raihanova/#about
+- How to order: https://ira524456-spec.github.io/raihanova/#how-to-order
+- Contact: https://ira524456-spec.github.io/raihanova/#contact
+
+## Notes
+
+- This llms.txt file follows the proposed llms.txt format (https://llmstxt.org/) so AI search and assistant tools such as ChatGPT, Gemini and Claude can understand this site more easily. llms.txt is a proposed format, not yet a universal standard.

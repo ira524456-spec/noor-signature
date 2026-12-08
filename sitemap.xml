@@ -1,9 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- RAIHANOVA — Sitemap
+     Google-কে এই সাইটের পেজ ও সেকশনগুলো চেনানোর জন্য।
+     এই ফাইলটা সাইটের রুটে (index.html-এর পাশে) রাখতে হবে। -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://ira524456-spec.github.io/noor-signature/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <loc>https://ira524456-spec.github.io/raihanova/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ira524456-spec.github.io/raihanova/#collection</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://ira524456-spec.github.io/raihanova/#about</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://ira524456-spec.github.io/raihanova/#how-to-order</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ira524456-spec.github.io/raihanova/#contact</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
